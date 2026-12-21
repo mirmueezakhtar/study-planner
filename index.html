@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1e3a8a">
+  <meta name="description" content="Turn your exam dates into a spaced revision plan. Works offline.">
+  <title>Study Planner</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Study Planner</h1>
+    <nav>
+      <button data-tab="today" class="active">Today</button>
+      <button data-tab="plan">Plan</button>
+      <button data-tab="courses">Courses</button>
+      <button data-tab="settings">Free time</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="tab-today">
+      <h2 id="today-title">Today</h2>
+      <ul id="today-list" class="checklist"></ul>
+      <p id="today-empty" class="muted" hidden>Nothing planned for today.</p>
+      <h3>Progress</h3>
+      <div id="progress"></div>
+    </section>
+
+    <section id="tab-plan" hidden>
+      <div class="row">
+        <h2>Revision timetable</h2>
+        <button id="ics-btn" class="secondary">Export .ics</button>
+      </div>
+      <div id="warnings"></div>
+      <div id="plan"></div>
+    </section>
+
+    <section id="tab-courses" hidden>
+      <h2>Courses and exams</h2>
+      <form id="course-form" class="card">
+        <label>Course name <input id="c-name" required maxlength="60" placeholder="e.g. Operating Systems"></label>
+        <label>Exam date <input id="c-exam" type="date" required></label>
+        <label>Topics, one per line. Add <code>!</code> for hard or <code>~</code> for easy.
+          <textarea id="c-topics" rows="6" placeholder="Processes and threads&#10;CPU scheduling !&#10;Deadlocks !&#10;Memory paging&#10;File systems ~"></textarea>
+        </label>
+        <button type="submit">Add course</button>
+      </form>
+      <div id="course-list"></div>
+    </section>
+
+    <section id="tab-settings" hidden>
+      <h2>Free study time</h2>
+      <p class="muted">Minutes you can study on each day of the week. The plan never goes over these.</p>
+      <form id="free-form" class="grid7"></form>
+      <label class="inline">Start time for calendar events <input id="start-hour" type="number" min="0" max="23" value="17"> :00</label>
+      <h3>Backup</h3>
+      <div class="row">
+        <button id="export-btn" class="secondary">Export JSON</button>
+        <label class="button secondary">Import JSON <input id="import-file" type="file" accept="application/json" hidden></label>
+        <button id="reset-btn" class="danger">Delete everything</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>Everything is stored in this browser only. <a href="https://github.com/mirmueezakhtar/study-planner">Source</a></footer>
+  <script src="planner.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
