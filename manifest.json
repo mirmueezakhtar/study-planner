@@ -1,0 +1,11 @@
+{
+  "name": "Study Planner",
+  "short_name": "Study",
+  "description": "Spaced revision plan from your exam dates",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f7fb",
+  "theme_color": "#1e3a8a",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
