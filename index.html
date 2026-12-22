@@ -42,14 +42,19 @@
     <section id="tab-courses" hidden>
       <h2>Courses and exams</h2>
       <form id="course-form" class="card">
+        <h3 id="form-title">Add a course</h3>
         <label>Course name <input id="c-name" required maxlength="60" placeholder="e.g. Operating Systems"></label>
         <label>Exam date <input id="c-exam" type="date" required></label>
-        <label>Topics, one per line. Add <code>!</code> for hard or <code>~</code> for easy.
-          <textarea id="c-topics" rows="6" placeholder="Processes and threads&#10;CPU scheduling !&#10;Deadlocks !&#10;Memory paging&#10;File systems ~"></textarea>
+        <label>Topics, one per line. Add <code>!</code> for hard or <code>~</code> for easy, and a time like <code>90m</code> if you know it better.
+          <textarea id="c-topics" rows="6" placeholder="Processes and threads&#10;CPU scheduling ! 90m&#10;Deadlocks !&#10;Memory paging&#10;File systems ~"></textarea>
         </label>
-        <button type="submit">Add course</button>
+        <p id="form-error" class="error" role="alert"></p>
+        <button type="submit" id="c-save">Add course</button>
+        <button type="button" id="c-cancel" class="secondary" hidden>Cancel</button>
       </form>
       <div id="course-list"></div>
+      <button id="share-btn" class="secondary">Share courses with a link</button>
+      <p id="share-info" class="muted" role="status"></p>
     </section>
 
     <section id="tab-settings" hidden>

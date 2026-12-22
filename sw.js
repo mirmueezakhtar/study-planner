@@ -1,4 +1,4 @@
-var CACHE = "study-planner-v1";
+var CACHE = "study-planner-v2";
 var FILES = ["./", "index.html", "style.css", "planner.js", "app.js", "manifest.json", "icon.svg"];
 
 self.addEventListener("install", function (e) {
